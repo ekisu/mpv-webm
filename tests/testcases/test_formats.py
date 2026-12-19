@@ -39,11 +39,9 @@ class TestFormats(BaseTestCase):
             output = self.tempdir / (name + ".webp")
             sizes[crf] = output.stat().st_size
             self.assertGreater(sizes[crf], 0)
-            # ffmpeg's webp demuxer cannot probe every animated WebP mpv
-            # writes, so check the RIFF/WEBP signature instead of decoding.
-            header = output.read_bytes()[:12]
-            self.assertEqual(header[:4], b"RIFF")
-            self.assertEqual(header[8:], b"WEBP")
+            # The clip must decode to 10 frames of 320x180 RGB. (ffmpeg < 9
+            # could not demux/decode animated WebP, hence the 26.11 pin.)
+            self.assertEqual(len(self.decodeVideo(output)), 10 * 320 * 180 * 3)
         self.assertGreater(sizes[2], sizes[36],
                            f"CRF 2 webp ({sizes[2]} bytes) should be larger "
                            f"than CRF 36 webp ({sizes[36]} bytes)")
