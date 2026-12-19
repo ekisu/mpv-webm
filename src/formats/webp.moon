@@ -8,12 +8,12 @@ class WebP extends Format
 		@acceptsBitrate = false
 
 	getFlags: =>
-		qscale = math.max(0, math.min(100, 100 - (options.crf * 2.5)))
+		quality = math.max(0, math.min(100, 100 - (options.crf * 2.5)))
 		
 		{
 			"--ovcopts-add=threads=#{options.threads}",
 			"--ovcopts-add=compression_level=6",
-			"--ovcopts-add=qscale=#{qscale}",
+			"--ovcopts-add=quality=#{quality}",
 			"--ofopts-add=loop=0"
 		}
 
